@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Kunafa Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Request OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/request-otp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "request-otp"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"phone\",\n  \"phone\": \"9100000000\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Verify OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/verify-otp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "verify-otp"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"otpSessionId\": \"<ID>\",\n  \"otp\": \"<OTP>\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Daniel\",\n    \"phone\": \"9100000000\",\n    \"email\": \"daniel@example.com\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"KUN_150G\",\n      \"title\": \"Dubai Kunafa Chocolate 150g\",\n      \"qty\": 1,\n      \"unitPrice\": 299,\n      \"weightG\": 150\n    }\n  ],\n  \"pricing\": {\n    \"subtotal\": 299,\n    \"deliveryFee\": 0,\n    \"discount\": 0,\n    \"total\": 299\n  },\n  \"delivery\": {\n    \"address\": {\n      \"name\": \"Daniel\",\n      \"phone\": \"9100000000\",\n      \"email\": \"daniel@example.com\",\n      \"line1\": \"Test\",\n      \"city\": \"Visakhapatnam\",\n      \"state\": \"AP\",\n      \"pincode\": \"530001\"\n    },\n    \"slot\": \"6PM-9PM\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit UTR",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/payments/utr",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "utr"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"utr\": \"123456789012\",\n  \"amount\": 299\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@ghdubaikunafa.com\",\n  \"password\": \"ChangeThisPassword123!\"\n}"
+        }
+      }
+    }
+  ]
+}
